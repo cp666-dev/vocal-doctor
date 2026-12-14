@@ -1,0 +1,80 @@
+/* Vocal Doctor · Inkwell design tokens
+   Load this file first. No network: fonts are bundled in ./fonts (woff2, variable weight). */
+
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-latin.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("fonts/Archivo-latin-ext.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Azeret Mono"; src: url("fonts/AzeretMono-latin.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Azeret Mono"; src: url("fonts/AzeretMono-latin-ext.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* ── colour ─────────────────────────────────────────── */
+  --iw-desk: #1D1C1B;          /* app background */
+  --iw-desk-raised: #262523;   /* selected row, sidebar cards, gauge track */
+  --iw-desk-sunk: #151413;
+  --iw-rule: #393834;          /* hairlines on desk */
+  --iw-ink: #141312;           /* outlines, committed state, text on cel */
+  --iw-cel: #EEEDE8;           /* the chart sheet */
+  --iw-cel-shade: #D9D7CF;     /* untreated fill, inner shade */
+  --iw-cel-deep: #C4C1B7;      /* hairlines on cel */
+  --iw-bar: #E4E2DC;           /* treatment bar */
+  --iw-paint: #FFD23F;         /* "treated". The one accent */
+  --iw-paint-shade: #E3AE16;
+  --iw-sting: #F2542D;         /* problems only */
+  --iw-sting-shade: #C2391A;   /* problem text on cel */
+  --iw-pencil: #86AEE0;        /* original take, locked, roughs (on desk) */
+  --iw-pencil-ink: #4F7DB8;    /* pencil text on cel (AA) */
+  --iw-compare-tint: #DCE4EE;  /* chart sheet while Compare is held */
+  --iw-compare-bar: #CFD8E3;
+  --iw-text: #EEEDE8;          /* 15.1:1 on desk */
+  --iw-text-muted: #A6A49D;    /* 7.4:1 */
+  --iw-text-faint: #8A8881;    /* 5.1:1 */
+  --iw-text-ink: #141312;      /* 16.2:1 on cel */
+  --iw-text-ink-muted: #5B5954;/* 6.3:1 on cel */
+
+  /* ── type ───────────────────────────────────────────── */
+  --iw-font-display: "Archivo", system-ui, sans-serif;   /* 800, tight */
+  --iw-font-ui: "Archivo", system-ui, sans-serif;        /* 500–700 */
+  --iw-font-data: "Azeret Mono", ui-monospace, monospace;/* readings only */
+
+  /* ── space · radius · line ──────────────────────────── */
+  --iw-space-1: 4px; --iw-space-2: 8px; --iw-space-3: 12px; --iw-space-4: 16px;
+  --iw-space-5: 24px; --iw-space-6: 32px; --iw-space-7: 48px;
+  --iw-radius-s: 5px;  --iw-radius-m: 8px;  --iw-radius-l: 10px; --iw-radius-row: 6px; --iw-radius-pill: 999px;
+  --iw-line-hair: 1px; --iw-line: 1.5px; --iw-line-ink: 2px; --iw-line-bold: 2.5px;
+
+  /* ── elevation (no blurred shadows) ─────────────────── */
+  --iw-shade-cel: inset 0 -2px 0 var(--iw-cel-shade);
+  --iw-shade-paint: inset 0 -2px 0 var(--iw-paint-shade);
+  --iw-lift: 0 8px 0 rgb(0 0 0 / .35);   /* Pro sheet, callout, toast only */
+
+  /* ── layout ─────────────────────────────────────────── */
+  --iw-topbar-h: 44px;  --iw-sidebar-w: 272px;  --iw-main-pad: 12px;
+  --iw-wave-zone-h: 198px; --iw-transport-h: 52px; --iw-treatbar-h: 60px;
+
+  /* ── motion: durations ─────────────────────────────── */
+  --iw-dur-tick: 80ms; --iw-dur-quick: 160ms; --iw-dur-base: 240ms;
+  --iw-dur-slow: 420ms; --iw-dur-ink: 700ms; --iw-stagger: 70ms;
+  /* ── motion: easings ───────────────────────────────── */
+  --iw-ease-settle: cubic-bezier(.2,.8,.2,1);   /* reveals, things arriving */
+  --iw-ease-windup: cubic-bezier(.5,-.35,.6,1); /* anticipation before travel */
+  --iw-ease-pop:    cubic-bezier(.3,1.6,.5,1);  /* one overshoot, no wobble */
+  --iw-ease-exit:   cubic-bezier(.6,0,.9,.4);   /* leaving: fast out */
+  /* ── motion: springs (read by JS: stiffness damping mass) ── */
+  --iw-spring-snap:   600 34 1;  /* switches, buttons */
+  --iw-spring-drag:   900 48 1;  /* direct manipulation, critically damped */
+  --iw-spring-needle: 170 11 1;  /* health needle: one overshoot, settles */
+  --iw-squash: .82; --iw-stretch: 1.12;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --iw-dur-slow: 0ms; --iw-dur-ink: 0ms; --iw-stagger: 0ms; --iw-squash: 1; --iw-stretch: 1;
+          --iw-ease-pop: linear; --iw-ease-windup: linear; }
+}

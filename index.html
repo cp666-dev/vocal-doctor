@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocal Doctor</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="inkwell.css">
+  <link rel="stylesheet" href="inkwell-states.css">
+</head>
+<body data-state="idle" data-plan="free" data-compare="off" data-host="browser">
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar__left">
+      <span class="wordmark">Vocal Doctor</span>
+      <span class="topbar__slash" aria-hidden="true" data-file>/</span>
+      <span class="file-name" id="file-name" data-file></span>
+      <span class="file-dur" id="file-dur" data-file></span>
+    </div>
+    <div class="topbar__right">
+      <button class="link-quiet" id="another">New vocal</button>
+      <div class="pro-extras" id="pro-extras" hidden>
+        <button id="save-rx" data-pencil><svg class="ic" viewBox="0 0 12 12"><path d="M2 1.5h6.5L10.5 3.5v7h-9zM3.5 1.5v3h4v-3M3.5 10.5V7.5h5v3"/></svg>Save prescription</button>
+        <button id="apply-rx" data-pencil><svg class="ic" viewBox="0 0 12 12"><path d="M3 2H2v9h8V2H9M4 1h4v2H4zM4 6h4M4 8.5h3"/></svg>Apply saved</button>
+        <button id="export" data-soon aria-disabled="true"><svg class="ic" viewBox="0 0 12 12"><path d="M6 7.5V1M3.5 3.5 6 1l2.5 2.5M4 5H2v6h8V5H8"/></svg>Export · soon</button>
+      </div>
+      <div class="plan" id="plan"></div>
+      <button class="btn btn--pencil" id="try-pro" data-pencil>Go Pro</button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><i></i><span></span></div>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar" id="sidebar">
+      <section class="health" id="health" aria-label="Vocal health">
+        <div class="health__labels"><span>Vocal health</span><span class="health__status" id="health-status">No reading yet</span></div>
+        <div class="health__row">
+          <div class="gauge" aria-hidden="true">
+            <svg viewBox="0 0 92 52"><path class="gauge__track"/><path class="gauge__value" id="gauge-value"/><path class="gauge__ticks" id="gauge-ticks"/></svg>
+            <i class="gauge__ghost" id="gauge-ghost" hidden></i><i class="gauge__needle" id="gauge-needle"></i><i class="gauge__hub"></i>
+          </div>
+          <div aria-live="polite" id="health-live">
+            <div class="health__score-wrap"><span class="health__score" id="health-score" data-empty>–</span><span class="health__of">/100</span></div>
+            <div class="health__delta" id="health-delta">drop a vocal to start</div>
+          </div>
+        </div>
+      </section>
+      <hr>
+      <div id="side-lists" style="display:contents"></div>
+    </aside>
+
+    <main class="main">
+      <section class="chart" id="results">
+        <div class="chart__tint" aria-hidden="true"></div>
+        <div class="chart__head">
+          <div class="legend" id="legend"></div>
+          <span id="status"></span>
+        </div>
+        <div class="wave" id="wave">
+          <div class="flat" aria-hidden="true"><svg viewBox="0 0 572 40" preserveAspectRatio="none"><path id="flat-path"/><path class="tear" d="M266 6l14 10m-16 8l14 10"/></svg></div>
+          <div class="drop-tag" id="drop-tag"></div>
+          <div class="wave__stage" id="stage">
+            <svg class="wave__onion" viewBox="0 0 1000 136" preserveAspectRatio="none"><path/></svg>
+            <svg class="wave__body" viewBox="0 0 1000 136" preserveAspectRatio="none"><path/></svg>
+            <div class="wave__played"><svg viewBox="0 0 1000 136" preserveAspectRatio="none"><path/></svg></div>
+            <div class="wave__noise" aria-hidden="true"></div>
+            <div class="wave__marks" id="marks"></div>
+            <div class="playhead" id="playhead" hidden><i class="playhead__head"></i></div>
+          </div>
+          <div class="scan" aria-hidden="true"><div class="scan__cover"></div><div class="scan__line"></div><div class="scan__head"></div></div>
+          <div class="ruler" id="ruler"></div>
+        </div>
+        <div class="transport" id="transport">
+          <button class="play" id="play" aria-label="Play"></button>
+          <span class="time" id="time">0:00.0 <span>/ 0:00.0</span></span>
+          <div class="level" aria-hidden="true"><div class="level__fill" id="meter-bar"></div></div>
+          <span class="match-note" id="compare-note">level-matched</span>
+          <button class="compare" id="compare" aria-pressed="false"><span class="key">C</span><span id="compare-label">Hold to hear the original</span></button>
+        </div>
+        <div class="focus" id="focus"></div>
+        <div class="treatbar" id="treatbar"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<input type="file" id="file" accept="audio/*,.wav,.aif,.aiff,.mp3,.flac" hidden>
+
+<script src="vendor/luna.global.js"></script>
+<script src="analysis.js"></script>
+<script src="logic.js"></script>
+<script src="inkwell-geometry.js"></script>
+<script src="inkwell-drawings.js"></script>
+<script src="inkwell-motion.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

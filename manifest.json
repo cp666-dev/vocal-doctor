@@ -1,0 +1,31 @@
+{
+    "package_name": "Vocal Doctor",
+    "id": "com.cp.vocal_doctor",
+    "title": "Vocal Doctor",
+    "version": "0.2.0",
+    "manufacturer": "CP",
+    "description": "Drop in a vocal and it tells you what's wrong (harsh S's, mud, noise, uneven level) and fixes each problem with one switch, using UA plug-ins.",
+    "categories": [
+        "Mixing & Mastering",
+        "Education"
+    ],
+    "sdk_version": "3.1.3.93",
+    "min_luna_version": "3.1.2",
+    "engines": [
+        "luna",
+        "wasm"
+    ],
+    "html": "index.html",
+    "target": "window",
+    "floating": true,
+    "show_with_session": false,
+    "unload_on_close": true,
+    "width": 960,
+    "height": 640,
+    "screenshot": "screenshot.png",
+    "targets": [
+        "window",
+        "wasm"
+    ],
+    "icon": "icon.png"
+}
