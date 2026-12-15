@@ -28,12 +28,12 @@ const HEALTHY = { ...SICK, noiseFloorDb: -95, levelSpreadDb: 8, rumbleDb: -40, b
 
 const PLUGINS = [
   ['uaudio_gate', 'Gate'],
-  ['uaudio_qi_eq', 'Qi EQ'],
+  ['uaudio_qi_eq', 'LUNA Channel EQ'],
   ['uaudio_precision_eq_compressor_2', 'Precision EQ/Compressor 2'],
   ['uaudio_precision_deesser_2', 'Precision De-Esser 2'],
   ['uaudio_precision_enhancer_hz_2', 'Precision Enhancer Hz 2'],
   ['uaudio_precision_enhancer_khz_2', 'Precision Enhancer kHz 2'],
-  ['uaudio_qi_reverb', 'Qi Reverb'],
+  ['uaudio_qi_reverb', 'LUNA Channel Reverb'],
   ['uaudio_precision_maximizer_2', 'Precision Maximizer 2'],
 ];
 
@@ -120,7 +120,7 @@ describe('settings', () => {
     expect(r).toEqual({ matched: 0, missed: 1 });
   });
 
-  it('turns Qi EQ band 1 into a low cut and cuts band 3 at 320 Hz', async () => {
+  it('turns LUNA Channel EQ band 1 into a low cut and cuts band 3 at 320 Hz', async () => {
     const names = ['Band 1 Type', 'Band 1 Frequency', 'Band 3 On', 'Band 3 Frequency', 'Band 3 Gain'];
     const p = Object.fromEntries(names.map((n) => [n, param(n, { steps: /Type/.test(n) ? ['Bell', 'Low Shelf', 'High Shelf', 'Low Cut'] : /On/.test(n) ? ['Off', 'On'] : undefined })]));
     const r = await logic.writeSettings({ params: Object.values(p) }, 'mud', SICK, 1);
@@ -167,7 +167,7 @@ describe('on the engine', () => {
     const ids = await logic.resolvePlugins(luna);
     expect(ids.verb).toBeUndefined();
     const { slots, missing } = await logic.buildChain(session, session.tracks.items[0], ids);
-    expect(missing).toEqual(['Qi Reverb']);
+    expect(missing).toEqual(['LUNA Channel Reverb']);
     expect(await logic.setTreatment(session, slots, 'dry', SICK, true, 0.5)).toMatchObject({ unavailable: true });
   });
 

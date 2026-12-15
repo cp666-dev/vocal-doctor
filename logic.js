@@ -12,12 +12,12 @@
 // then a name search of the catalog.
 const CHAIN = [
   { key: 'gate', name: 'Gate', ids: ['uaudio_gate'] },
-  { key: 'eq', name: 'Qi EQ', ids: ['uaudio_qi_eq'] },
+  { key: 'eq', name: 'LUNA Channel EQ', ids: ['uaudio_qi_eq'] },
   { key: 'comp', name: 'Precision EQ/Compressor 2', search: 'Precision EQ', ids: ['uaudio_precision_eq_compressor_2'] },
   { key: 'deess', name: 'Precision De-Esser 2', search: 'De-Esser', ids: ['uaudio_precision_deesser_2'] },
   { key: 'hz', name: 'Precision Enhancer Hz 2', search: 'Enhancer Hz', ids: ['uaudio_precision_enhancer_hz_2'] },
   { key: 'khz', name: 'Precision Enhancer kHz 2', search: 'Enhancer kHz', ids: ['uaudio_precision_enhancer_khz_2'] },
-  { key: 'verb', name: 'Qi Reverb', ids: ['uaudio_qi_reverb'] },
+  { key: 'verb', name: 'LUNA Channel Reverb', ids: ['uaudio_qi_reverb'] },
   { key: 'max', name: 'Precision Maximizer 2', search: 'Maximizer', ids: ['uaudio_precision_maximizer_2'] },
 ];
 
@@ -49,12 +49,12 @@ const TREATMENTS = [
     id: 'mud',
     plugin: 'eq',
     title: 'Muddy or boomy',
-    fix: 'Qi EQ',
+    fix: 'LUNA Channel EQ',
     blurb: 'Too much low-mid and rumble, so the words blur.',
     severity: (m) => clamp(Math.max((m.mudDb + 7) / 6, (m.rumbleDb + 25) / 15)),
     evidence: (m) => `200-500 Hz carries ${Math.round(100 * 10 ** (m.mudDb / 10))}% of the energy; rumble at ${Math.round(m.rumbleDb)} dB.`,
     settings: (m, a) => [
-      // Qi EQ: band 1 becomes a low cut, band 3 (off by default) a bell cut at 320 Hz.
+      // LUNA Channel EQ: band 1 becomes a low cut, band 3 (off by default) a bell cut at 320 Hz.
       { match: /^band 1 type$/i, step: 'Low Cut' },
       { match: /^band 1 frequency$/i, real: lerp(70, 120, a) },
       { match: /^band 3 on$/i, step: 'On' },
@@ -114,7 +114,7 @@ const TREATMENTS = [
     id: 'dry',
     plugin: 'verb',
     title: 'Possibly too dry',
-    fix: 'Qi Reverb',
+    fix: 'LUNA Channel Reverb',
     blurb: 'Phrases stop dead. A guess, from how fast they fade.',
     severity: (m) => (m.decaySeconds === undefined ? 0 : clamp((0.25 - m.decaySeconds) / 0.18) * 0.7),
     evidence: (m) => `Phrases fade 20 dB in about ${Math.round(m.decaySeconds * 1000)} ms.`,
@@ -219,7 +219,7 @@ const VocalLogic = {
       used.add(p);
       matched++;
       if (s.step !== undefined) {
-        // A list control (Qi EQ band type, on/off): pick the step by its label.
+        // A list control (LUNA Channel EQ band type, on/off): pick the step by its label.
         const steps = p.displayValues?.value || [];
         const at = steps.indexOf(s.step);
         if (at >= 0) await p.normalized.set(steps.length > 1 ? at / (steps.length - 1) : 0);

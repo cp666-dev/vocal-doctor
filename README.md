@@ -19,12 +19,12 @@ wasm engine in a browser.
 | Symptom | Treatment |
 |---|---|
 | Background noise | Gate |
-| Muddy or boomy | Qi EQ |
+| Muddy or boomy | LUNA Channel EQ |
 | Uneven level | Precision EQ/Compressor 2 |
 | Harsh S's (marked on the waveform, click to hear) | Precision De-Esser 2 |
 | Thin | Precision Enhancer Hz 2 |
 | Dull | Precision Enhancer kHz 2 |
-| Possibly too dry (a guess) | Qi Reverb |
+| Possibly too dry (a guess) | LUNA Channel Reverb |
 | Demo loudness (Pro) | Precision Maximizer 2 |
 
 Luna Channel is the track's own strip; its fader does the level matching.
